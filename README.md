@@ -6,10 +6,14 @@ A career record is the full, factual account of your working life: roles, projec
 
 The skills in this repository guide an AI assistant through gathering that material with you, for example by interviewing you about past roles or turning old CVs and notes into structured entries.
 
-## Status
+## Skills
 
-This repository is new. No skills have been published yet.
+| Skill | What it does |
+| --- | --- |
+| [career-record](skills/career-record/SKILL.md) | Builds a complete career record with you, role by role and project by project, from your old CVs, notes and memory. |
 
-## Layout
+## Using a skill
 
-Each skill will live in its own folder under `skills/`, with a `SKILL.md` that describes when to use it and the steps it follows.
+Each skill is a folder under `skills/` with a `SKILL.md` and the reference files it reads. To use one with an AI assistant that supports agent skills, copy the whole folder into the assistant's skills folder (for Claude Code, `~/.claude/skills/`), or upload it as a skill where your assistant allows that. Then ask, for example, "help me build my career record for Best CV".
+
+When the record is done, paste each of its four sections into the matching field on the Career record page in Best CV, or upload the file there and press Parse.
