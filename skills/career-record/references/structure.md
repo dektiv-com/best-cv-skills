@@ -1,10 +1,12 @@
 # Career record structure
 
-Best CV keeps a career record in four plain-text fields: Experience, Skills, Education and Other notes. Write the record as one Markdown document with those four top-level headings, so each section can be pasted into its field (or the whole file uploaded and parsed). The four fields together hold up to 80,000 characters; a full record of a long career is often 40,000 to 60,000.
+Best CV keeps a career record in four fields: Experience, Skills, Education and Other notes. Experience, Skills and Education are written in the career record structure: XML-like tags around the person's own words, so Best CV's models can tell where each role starts, which lines are its header, and which project a result belongs to. Other notes is plain text. The four fields together hold up to 80,000 characters; a full record of a long career is often 40,000 to 60,000.
+
+Hand the record over as one Markdown document with the four headings `## Experience`, `## Skills`, `## Education` and `## Other notes`. Put the tagged text of the first three in a fenced code block each, so it can be pasted into its field as it is. The whole file can also be uploaded to Best CV and parsed.
 
 ## Writing rules
 
-Best CV quotes runs of at least five words from the record, unchanged, as evidence for every line it writes. Write so that any sentence, lifted out on its own, is still true and clear.
+Best CV quotes runs of at least five words from the record, unchanged, as evidence for every line it writes. A quote never runs across two elements. Write so that any sentence, lifted out on its own, is still true and clear.
 
 - One fact per sentence where you can, with its subject named: "The team cut query time from minutes to 3 seconds", not "Cut it to 3 seconds".
 - Every number carries its unit, its period and what it is compared with: "+4% checkout conversion against the control group, in October 2025".
@@ -15,64 +17,108 @@ Best CV quotes runs of at least five words from the record, unchanged, as eviden
 - Write what did not work: a stopped project, a result that did not hold, a lesson. It is true, it shows judgement, and interviews ask about it.
 - Write more than any one CV needs. Selection is Best CV's job; the record's job is to hold everything true.
 
+## How to write the tags
+
+- Use only the elements below, each closed with its end tag, such as `<status>Shipped in production.</status>`. Best CV refuses to save a field whose tags break these rules, and names the line.
+- Text goes inside the innermost element, never between elements. Write it as plain sentences, with no Markdown and no escaping: "R&D" stays "R&D".
+- Attribute values go in double quotes and hold no quote marks or angle brackets: `<project name="Demand forecasting rebuild">`.
+- Dates in `start`, `end` and `date` attributes are a year and month, `2024-06`, or a year, `2024`. `end` may be `present`. Leave an attribute out when the person does not know the date.
+- Leave out an element there is nothing true to put in. Indent nested elements by two spaces so the person can read the record.
+
 ## Experience
 
-Newest role first. Each role starts with a short header, then a scope paragraph, then one entry per project or area of work.
+Newest role first. One `<role>` per employer or engagement:
 
-Role header:
-
-```
-### <Title>, <Employer>
-
-- **Company:** <Employer>, <one line on what it does, its market and size>.
-- **Title:** <Title>
-- **Location:** <City, country>
-- **Dates:** <Mon YYYY> to <Mon YYYY or Present>
-- **Reporting line:** <Reports to ...> (optional)
-```
-
-Scope and remit, one paragraph: team size and shape (managers, individual contributors, disciplines), locations, budget, what the person owned, and how the remit changed over time. Questions: how many people, in which roles and places? What budget? What were you accountable for? What changed while you were there?
-
-A role with promotions keeps one header with both titles and their dates. A short or side role (advisory, contract) can be a header and a line or two.
-
-Project entry:
-
-```
-#### <Project or area name>
-
-- **Problem and context:** ...
-- **Role and division of work:** ...
-- **Approach and technology:** ...
-- **Results:**
-  - ...
-- **Status:** ...
-- **Challenges, stakeholder alignment, and lessons:** ...
+```xml
+<role>
+  <company>Employer, one line on what it does, its market and size.</company>
+  <title start="YYYY-MM" end="present">Current title</title>
+  <title start="YYYY-MM" end="YYYY-MM">Earlier title at the same employer</title>
+  <location>City, country</location>
+  <dates start="YYYY-MM" end="present">Mon YYYY to Present</dates>
+  <reporting_line>Reports to ...</reporting_line>
+  <scope>Team size and shape, locations, budget, what the person owned, and how the remit changed.</scope>
+  <project name="Project or area of work">
+    ...
+  </project>
+</role>
 ```
 
-Questions for each part:
+A role needs `<company>` and at least one `<title>`; write `<dates>` whenever the dates are known. A promotion keeps one `<role>` with one `<title>` per title held, each with its own dates. A short or side role (advisory, contract) can be a role with one project per engagement, or with `<scope>` alone.
 
-- Problem and context: what was wrong or missing before? How big was it, in numbers? Why did it matter to the business, and when?
-- Role and division of work: what did you personally decide, design, lead or build? Who else did what?
-- Approach and technology: what did the team do, in what order, with which tools, methods and systems? What options were tried and dropped?
-- Results: what changed, by how much, measured how, against what, and when? Which results are estimates? Is anything still unmeasured?
-- Status: is it in production, in test, paused, stopped, or a proposal?
-- Challenges and lessons: where did people disagree, and how was it settled? What went wrong, and what would you do differently? (Leave out the part when there is nothing true to say.)
+Scope questions: how many people, in which roles and places? What budget? What were you accountable for? What changed while you were there?
 
-A smaller project can use fewer parts, or a single line such as "- **Contribution:** ...". Results with several figures read best as a list, one figure per line.
+One `<project>` per project or area of work:
+
+```xml
+<project name="Project name">
+  <problem>...</problem>
+  <contribution>...</contribution>
+  <approach>...</approach>
+  <results>
+    <result>One figure or outcome, with its unit, period and comparison.</result>
+    <result>...</result>
+  </results>
+  <status>...</status>
+  <lessons>...</lessons>
+</project>
+```
+
+A project needs a `name` and at least one element. A smaller project can hold only `<contribution>` and `<status>`. An overview project can hold a `<summary>` of the combined result and sub-projects, one level deep:
+
+```xml
+<project name="Pricing optimisation">
+  <summary>Two pricing engines that together added ... in 2025 against no-model controls.</summary>
+  <project name="Bid optimisation">...</project>
+  <project name="Floor optimisation">...</project>
+</project>
+```
+
+Questions for each element:
+
+- `<problem>`: what was wrong or missing before? How big was it, in numbers? Why did it matter to the business, and when?
+- `<contribution>`: what did you personally decide, design, lead or build? Who else did what?
+- `<approach>`: what did the team do, in what order, with which tools, methods and systems? What options were tried and dropped?
+- `<results>`: what changed, by how much, measured how, against what, and when? Which results are estimates? Is anything still unmeasured? One `<result>` per figure or outcome.
+- `<status>`: is it in production, in test, paused, stopped, or a proposal?
+- `<lessons>`: where did people disagree, and how was it settled? What went wrong, and what would you do differently? (Leave it out when there is nothing true to say.)
 
 ## Skills
 
-Group skills under a few themed headings (for example leadership, domain knowledge, methods, tools). Each line is a named skill followed by where it was used, so every skill points to evidence in Experience:
+Group skills under a few themed `<skill_group>` elements (for example leadership, domain knowledge, methods, tools). Each `<skill>` names the skill in its `name` and says what was done with it and where, so every skill points to evidence in Experience:
 
+```xml
+<skill_group name="Theme">
+  <skill name="Skill">What, at what scale (Employer, Employer).</skill>
+</skill_group>
 ```
-- **<Skill>:** <what, at what scale> (<Employer>, <Employer>).
-```
+
+A `<skill>` may also stand on its own, outside a group, and its text may be empty.
 
 Questions: which tools and languages have you used in the last five years? Which methods? Which certificates? Which of these would you want to be asked about in an interview?
 
 ## Education
 
-Degrees with institution, place and dates; for research degrees, the supervisor, thesis title and focus. Then patents (title, number, inventors, year), selected publications (venue, year, title, award), and talks or tutorials (event, date, title).
+One `<degree>` per degree, then patents, publications, talks and anything else:
+
+```xml
+<degree>
+  <qualification>Ph.D. in Computer Science</qualification>
+  <institution>University</institution>
+  <location>City, country</location>
+  <dates start="YYYY-MM" end="YYYY-MM">Mon YYYY to Mon YYYY</dates>
+  <supervisor>...</supervisor>
+  <thesis>...</thesis>
+  <focus>...</focus>
+  <details>...</details>
+</degree>
+<patent number="..." year="YYYY">Title, inventors, filing, and what it covers.</patent>
+<publication venue="..." year="YYYY">Title, kind of paper, co-authors, and any award.</publication>
+<talk event="..." date="YYYY-MM">Title (talk or tutorial).</talk>
+<other_qualification>Courses, certificates and the like.</other_qualification>
+```
+
+A degree needs `<qualification>` and `<institution>`; every attribute is optional.
 
 ## Other notes
 
@@ -80,8 +126,9 @@ Facts that help matching but fit nowhere else: where the person is based, right 
 
 ## Checks before handing over
 
-- Every role has a header with employer, title, location and dates, and a scope paragraph.
-- Every current and recent project has a problem, the person's own role, what was done, results with dates and baselines, and a status.
+- Every role has `<company>`, `<title>`, `<location>` and `<dates>`, and a `<scope>`.
+- Every current and recent project has `<problem>`, `<contribution>`, `<approach>`, `<results>` with dates and baselines, and `<status>`.
+- Every tag is closed, every element sits where this file says, and no text sits between elements.
 - Every number has a unit, a period and a comparison, or says it is an estimate.
 - Every abbreviation is spelled out once per role.
 - Every skill names where it was used, and that use appears in Experience.
