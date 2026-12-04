@@ -16,4 +16,4 @@ The skills in this repository guide an AI assistant through gathering that mater
 
 Each skill is a folder under `skills/` with a `SKILL.md` and the reference files it reads. To use one with an AI assistant that supports agent skills, copy the whole folder into the assistant's skills folder (for Claude Code, `~/.claude/skills/`), or upload it as a skill where your assistant allows that. Then ask, for example, "help me build my career record for Best CV".
 
-When the record is done, paste each of its four sections into the matching field on the Career record page in Best CV, or upload the file there and press Parse.
+When the record is done, paste each of its four sections into the matching field on the Career record page in Best CV, or upload the file there and press Parse. Experience, Skills and Education are written in the career record structure, XML-like tags such as `<role>` and `<project>` that tell Best CV's models where each job starts and which results belong to which project; [structure.md](skills/career-record/references/structure.md) lists them.
