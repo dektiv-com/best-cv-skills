@@ -23,3 +23,7 @@ Each skill is a folder under `skills/` with a `SKILL.md` and the reference files
 The skills link to each other with relative paths, so keep the folders side by side.
 
 When a career record is done, paste each of its four sections into the matching field on the Career record page in Best CV, or upload the file there and press Parse. Experience, Skills and Education are written in the career record structure, XML-like tags such as `<role>` and `<project>` that tell Best CV's models where each job starts and which results belong to which project; [structure.md](skills/career-record/references/structure.md) lists them.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
