@@ -1,6 +1,6 @@
 # Worked example
 
-An invented person, employers and figures, written in the layout of [structure.md](structure.md). It shows one current role with two projects in full, an earlier role kept short, and a sample of each other section. A real record has every role and project written this way.
+An invented person, employers and figures, written in the structure of [structure.md](structure.md), as [writing.md](writing.md) asks. It shows one current role with two projects in full, an earlier role kept short, and a sample of each other section. A real record has every role and project written this way.
 
 ````markdown
 ## Experience
